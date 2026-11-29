@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our story | Mama's Kitchen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -21,16 +24,18 @@
     </header>
 
     <main>
-      <section>
+      <section class="hero hero-about">
         <p class="eyebrow">Our story</p>
         <h2>Twenty years. One recipe book. A whole lot of love.</h2>
         <p>How a single pot, one market trip and a stubborn promise became the busiest kitchen on Allen Avenue.</p>
       </section>
 
-      <section>
-        <p>Mama's Kitchen started with one pot, one market trip, and a promise: that every plate leaving our kitchen would taste the way home tastes. Two decades on, that promise still shapes the way we cook.</p>
-        <p>Our rice is parboiled every morning. Our soups are stirred by hand. Our spices come from the same traders we started with in 2004. Nothing shortcut, nothing frozen, nothing rushed.</p>
-        <p><em>Mama Adaeze, Head Chef &amp; Founder</em></p>
+      <section class="story">
+        <div class="story-text">
+          <p>Mama's Kitchen started with one pot, one market trip, and a promise: that every plate leaving our kitchen would taste the way home tastes. Two decades on, that promise still shapes the way we cook.</p>
+          <p>Our rice is parboiled every morning. Our soups are stirred by hand. Our spices come from the same traders we started with in 2004. Nothing shortcut, nothing frozen, nothing rushed.</p>
+          <p><em>Mama Adaeze, Head Chef &amp; Founder</em></p>
+        </div>
         <figure>
           <img src="images/mama.jpg" alt="Mama Adaeze smiling in her kitchen in a colourful headwrap" width="300" height="400">
           <figcaption>Mama Adaeze in her kitchen, where it all started.</figcaption>
@@ -56,37 +61,47 @@
       <section>
         <h2>Hungry yet?</h2>
         <p>Reserve a table for the weekend, or stop by any night of the week. First-time guests get a complimentary chapman on the house.</p>
-        <a class="btn" href="reservations.html">Reserve a table</a>
+        <a href="reservations.html" class="btn">Reserve a table</a>
       </section>
     </main>
 
     <footer>
-      <p><strong>Mama's Kitchen</strong></p>
-      <p>Fresh traditional West African meals, cooked with love every day since 2004.</p>
+      <div class="footer-cols">
+        <div>
+          <p><strong>Mama's Kitchen</strong></p>
+          <p>Fresh traditional West African meals, cooked with love every day since 2004.</p>
+        </div>
 
-      <h2>Visit</h2>
-      <ul>
-        <li>42 Allen Avenue</li>
-        <li>Ikeja, Lagos</li>
-        <li><a href="tel:+2348012345678">+234 801 234 5678</a></li>
-      </ul>
+        <div>
+          <h2>Visit</h2>
+          <ul>
+            <li>42 Allen Avenue</li>
+            <li>Ikeja, Lagos</li>
+            <li><a href="tel:+2348012345678">+234 801 234 5678</a></li>
+          </ul>
+        </div>
 
-      <h2>Explore</h2>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="menu.html">Menu</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="reservations.html">Reservations</a></li>
-      </ul>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="reservations.html">Reservations</a></li>
+          </ul>
+        </div>
 
-      <h2>Follow</h2>
-      <ul>
-        <li><a href="https://instagram.com">Instagram</a></li>
-        <li><a href="https://tiktok.com">TikTok</a></li>
-        <li><a href="https://x.com">Twitter</a></li>
-      </ul>
+        <div>
+          <h2>Follow</h2>
+          <ul>
+            <li><a href="https://instagram.com">Instagram</a></li>
+            <li><a href="https://tiktok.com">TikTok</a></li>
+            <li><a href="https://x.com">Twitter</a></li>
+          </ul>
+        </div>
+      </div>
 
-      <p>© 2026 Mama's Kitchen. Made with love in Lagos.</p>
+      <p class="copyright">© 2026 Mama's Kitchen. Made with love in Lagos.</p>
     </footer>
   </body>
 </html>

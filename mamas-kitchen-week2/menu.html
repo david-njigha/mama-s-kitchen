@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu | Mama's Kitchen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -21,180 +24,189 @@
     </header>
 
     <main>
-      <!-- Week 2: build this page here -->
-      
-      <h1>Our menu</h1>
-      <p>Our menu changes a little with the seasons, but the classics are always on it. Prices in Naira. All dishes made from scratch daily.</p>
+      <section class="hero hero-menu">
+        <h2>Our menu</h2>
+        <p>Our menu changes a little with the seasons, but the classics are always on it. Prices in Naira. All dishes made from scratch daily.</p>
+      </section>
 
       <section>
         <p class="eyebrow">Rice dishes</p>
-        <h2>Rice, done right.</h2>
+        <h3>Rice, done right.</h3>
         <p>Cooked over wood fire for that unmistakable smoky bottom.</p>
-        <div class="dish">
-         <img src=" images/jollof.jpg" alt=" A plate of smoky jollof rice with grilled chicken and plantain" width="200" height="150" loading="lazy">
-         <h3>Party Jollof</h3>
-         <p><strong>N8,500</strong></p>
-         <p>
-           Long-grain rice cooked low with tomato, scoch bonnet 
-           and our spice blend, served with grilled chichken.
-         </p>
-        </div>
-        <div class="dish">
-          <img src="images/fried-rice.jpg" alt="A plate of Nigerian fried rice with mixed vegetables" width="200" height="150" loading="lazy">
-          <h3>Nigerian Fried Rice</h3>
-          <p><strong>N7,500</strong></p>
-          <p>Fragrant rice tossed with liver, mixed vegetables, prawns 
-            and sweetcorn. Served with fried plantain.</p>
-        </div>
-        <div class="dish">
-          <img src="images/coconut-rice.jpg" alt="A bowl of coconut rice with peppers" width="200" height="150" loading="lazy">
-          <h3>coconut Rice</h3>
-          <p><strong>N7,000</strong></p>
-          <p>Rice slow-steamed in fresh coconut milk with bay leaf 
-            and sweet peppers. Served with your choice of protein.</p>
-        </div>
-        <div class="dish">
-          <img src="images/ofada.jpg" alt="Ofada rice on a leaf with green ayamase stew, assorted meats and a boiled egg" width="200" height="150" loading="lazy">
-          <h3>Ofada & Ayamase</h3>
-          <p><strong>N9,500</strong></p>
-          <p>Local brown rice with our signature green pepper stew, 
-            assorted meats and boiled egg. Not for the faint-hearted.</p>
-        </div>
-      </section>
-      
-      <section>
-        <p class="eyebrow">Soups & swallows</p>
-        <h2>Comfort in a bowl.</h2>
-        <p>Pick a soup, pair it with any swallow of your choice.</p>
-        <div class="dish">
-          <img src="images/egusi.jpg" alt="A bowl of egusi soup with pounded yam" width="200" height="150" loading="lazy">
-          <h3>Egusi soap</h3>
-          <p><strong>N6,500</strong></p>
-          <p>Ground melon seed, spinach, assorted meats and dried fish. Rich, nutty, and the whole table orders it.</p>
-        </div>
-        <div class="dish">
-          <img src="images/afang.jpg" alt="A bowl of green afang soup with periwinkles, beef and dried fish" width="200" height="150" loading="lazy">
-          <h3>Afang soap</h3>
-          <p><strong>N7,500</strong></p>
-          <p>Afang leaf and waterleaf cooked with periwinkle, 
-            dried fish and beef. A classic from the South.</p>
-        </div>
-        <div class="dish">
-          <img src="images/ogbono.jpg" alt="A bowl of ogbono soup with smoked fish and beef, served with eba" width="200" height="150" loading="lazy">
-          <h3>ogbono soap</h3>
-          <p><strong>N6,500</strong></p>
-          <p>Draw soup with wild mango seed, palm oil 
-            and smoked fish. Best eaten the moment it hits the table.</p>
-        </div>
-        <div class="dish">
-          <img src="images/pepper-soup.jpg" alt="A bowl of catfish pepper" width="200" height="150" loading="lazy">
-          <h3>Catfish pepper-soup</h3>
-          <p><strong>N9,500</strong></p>
-          <p>Fresh catfish in a hot, spiced broth with scent leaf and uziza. Light, clean and warming.</p>
-        </div>
-        <div class="dish">
-          <img src="images/swallow.jpg" alt="Pounded yam, eba, fufu and amala side by side on wooden plates" width="200" height="150" loading="lazy">
-          <h3>Swallow Selection</h3>
-          <p><strong>N1,500</strong></p>
-          <p> Choose from pounded yam, eba, 
-            fufu, amala or semovita. Hand-prepared, served warm.</p>
-        </div>
-        <div class="dish">
-          <img src="images/combo.jpg" alt="A bowl of soup with assorted meats, pounded yam and a side of goat meat" width="200" height="150" loading="lazy">
-          <h3>soup & Swallow Combo </h3>
-          <p><strong>N8,000</strong></p>
-          <p>Any one soup paired with any one swallow. Add goat meat for ₦2,500, assorted meats for ₦3,000.</p>
+        <div class="dishes menu-list">
+          <div class="dish">
+            <img src="images/jollof.jpg" alt="A plate of smoky jollof rice with grilled chicken and plantain" width="160">
+            <h4>Party Jollof</h4>
+            <p class="price"><strong>₦8,500</strong></p>
+            <p>Long-grain rice cooked low with tomato, scotch bonnet and our spice blend. Served with grilled chicken.</p>
+          </div>
+          <div class="dish">
+            <img src="images/fried-rice.jpg" alt="A plate of Nigerian fried rice with mixed vegetables" width="160">
+            <h4>Nigerian Fried Rice</h4>
+            <p class="price"><strong>₦7,500</strong></p>
+            <p>Fragrant rice tossed with liver, mixed vegetables, prawns and sweetcorn. Served with fried plantain.</p>
+          </div>
+          <div class="dish">
+            <img src="images/coconut-rice.jpg" alt="A bowl of coconut rice with peppers" width="160">
+            <h4>Coconut Rice</h4>
+            <p class="price"><strong>₦7,000</strong></p>
+            <p>Rice slow-steamed in fresh coconut milk with bay leaf and sweet peppers. Served with your choice of protein.</p>
+          </div>
+          <div class="dish">
+            <img src="images/ofada.jpg" alt="Ofada rice on a leaf with green ayamase stew, assorted meats and a boiled egg" width="160">
+            <h4>Ofada &amp; Ayamase</h4>
+            <p class="price"><strong>₦9,500</strong></p>
+            <p>Local brown rice with our signature green pepper stew, assorted meats and boiled egg. Not for the faint-hearted.</p>
+          </div>
         </div>
       </section>
 
       <section>
-        <p class="eyebrow"> Grills & proteins</p>
-        <h2> From the open fire.</h2>
+        <p class="eyebrow">Soups &amp; swallows</p>
+        <h3>Comfort in a bowl.</h3>
+        <p>Pick a soup, pair it with any swallow of your choice.</p>
+        <div class="dishes menu-list">
+          <div class="dish">
+            <img src="images/egusi.jpg" alt="A bowl of egusi soup with pounded yam" width="160">
+            <h4>Egusi Soup</h4>
+            <p class="price"><strong>₦6,500</strong></p>
+            <p>Ground melon seed, spinach, assorted meats and dried fish. Rich, nutty, and the whole table orders it.</p>
+          </div>
+          <div class="dish">
+            <img src="images/afang.jpg" alt="A bowl of green afang soup with periwinkles, beef and dried fish" width="160">
+            <h4>Afang Soup</h4>
+            <p class="price"><strong>₦7,500</strong></p>
+            <p>Afang leaf and waterleaf cooked with periwinkle, dried fish and beef. A classic from the South.</p>
+          </div>
+          <div class="dish">
+            <img src="images/ogbono.jpg" alt="A bowl of ogbono soup with smoked fish and beef, served with eba" width="160">
+            <h4>Ogbono Soup</h4>
+            <p class="price"><strong>₦6,500</strong></p>
+            <p>Draw soup with wild mango seed, palm oil and smoked fish. Best eaten the moment it hits the table.</p>
+          </div>
+          <div class="dish">
+            <img src="images/pepper-soup.jpg" alt="A bowl of catfish pepper soup" width="160">
+            <h4>Catfish Pepper Soup</h4>
+            <p class="price"><strong>₦9,500</strong></p>
+            <p>Fresh catfish in a hot, spiced broth with scent leaf and uziza. Light, clean and warming.</p>
+          </div>
+          <div class="dish">
+            <img src="images/swallow.jpg" alt="Pounded yam, eba, fufu and amala side by side on wooden plates" width="160">
+            <h4>Swallow Selection</h4>
+            <p class="price"><strong>₦1,500</strong></p>
+            <p>Choose from pounded yam, eba, fufu, amala or semovita. Hand-prepared, served warm.</p>
+          </div>
+          <div class="dish">
+            <img src="images/combo.jpg" alt="A bowl of soup with assorted meats, pounded yam and a side of goat meat" width="160">
+            <h4>Soup &amp; Swallow Combo</h4>
+            <p class="price"><strong>₦8,000</strong></p>
+            <p>Any one soup paired with any one swallow. Add goat meat for ₦2,500, assorted meats for ₦3,000.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="eyebrow">Grills &amp; proteins</p>
+        <h3>From the open fire.</h3>
         <p>Charcoal-grilled, hand-rubbed with our spice mix.</p>
-        <div class="dish">
-          <img src="images/suya.jpg" alt="Spicy beef suya skewers with sliced onion and tomato" width="200" height="150" loading="lazy">
-          <h3>Suya Platter</h3> 
-          <p><strong>N5,500</strong></p>
-          <p>Beef skewers rolled in roasted peanut spice, with onion, tomato and fresh pepper.</p></p>
-        </div>
-        <div class="dish">
-          <img src="images/tilapia.jpg" alt=" A whole grilled tilapia" width="200" height="150" loading="lazy">
-          <h3> Grilled Tilapia</h3> 
-          <p><strong>N12,000</strong></p>
-          <p>Whole tilapia marinated overnight and grilled over wood fire. Served with plantain and spiced sauce.</p>
-        </div>
-        <div class="dish">
-          <img src="images/peppered-chicken.jpg" alt="Peppered chicken in a spicy sauce" width="200" height="150" loading="lazy">
-          <h3>peppered-chicken</h23> 
-          <p><strong>N7,500</strong></p>
-          <p>Chicken thighs braised in our scotch bonnet pepper sauce. Hot, sticky, worth every napkin.></p>
-        </div>
-        <div class="dish">
-          <img src="images/asun.jpg" alt="Spicy smoked goat meat chunks with onion and peppers in a clay bowl" width="200" height="150" loading="lazy">
-          <h3>Asun</h3> 
-          <p><strong>N8,500</strong></p>
-          <p>Smoked goat meat tossed with onion, tomato and pepper. A plate for sharing, but you won't want to.</p>
+        <div class="dishes menu-list">
+          <div class="dish">
+            <img src="images/suya.jpg" alt="Spicy beef suya skewers with sliced onion and tomato" width="160">
+            <h4>Suya Platter</h4>
+            <p class="price"><strong>₦5,500</strong></p>
+            <p>Beef skewers rolled in roasted peanut spice, with onion, tomato and fresh pepper.</p>
+          </div>
+          <div class="dish">
+            <img src="images/tilapia.jpg" alt="A whole grilled tilapia" width="160">
+            <h4>Grilled Tilapia</h4>
+            <p class="price"><strong>₦12,000</strong></p>
+            <p>Whole tilapia marinated overnight and grilled over wood fire. Served with plantain and spiced sauce.</p>
+          </div>
+          <div class="dish">
+            <img src="images/peppered-chicken.jpg" alt="Peppered chicken in a spicy sauce" width="160">
+            <h4>Peppered Chicken</h4>
+            <p class="price"><strong>₦7,500</strong></p>
+            <p>Chicken thighs braised in our scotch bonnet pepper sauce. Hot, sticky, worth every napkin.</p>
+          </div>
+          <div class="dish">
+            <img src="images/asun.jpg" alt="Spicy smoked goat meat chunks with onion and peppers in a clay bowl" width="160">
+            <h4>Asun</h4>
+            <p class="price"><strong>₦8,500</strong></p>
+            <p>Smoked goat meat tossed with onion, tomato and pepper. A plate for sharing, but you won't want to.</p>
+          </div>
         </div>
       </section>
 
       <section>
         <p class="eyebrow">Drinks</p>
-        <h2>Made in-house</h2>
+        <h3>Made in-house.</h3>
         <p>No sachets, no powders. Everything brewed, blended or pressed by hand.</p>
-        <div class="dish">
-          <img src="images/chapman.jpg" alt="A glass of chapman with a slice of cucumber" width="200" height="150" loading="lazy">
-          <h3>Chapman</h3>
-          <p><strong>N3,500</strong></p>
-          <p>Our twist on the Lagos classic: bitters, citrus, grenadine, sparkling lemonade and a slice of cucumber.</p>
-        </div>
-        <div class="dish">
-          <img src="images/zobo.jpg" alt="A glass of deep red zobo with ice, pineapple and dried hibiscus" width="200" height="150" loading="lazy">
-          <h3>Zobo</h3>
-          <p><strong>N2,000</strong></p>
-          <p>Hibiscus steeped with pineapple, ginger and clove. Served chilled, lightly sweetened.</p>
-        </div>
-        <div class="dish">
-          <img src="images/kunu.jpg" alt=" A tall glass of creamy kunu aya with tigernuts and dates" width="200" height="150" loading="lazy">
-          <h3>Kunu Aya</h3>
-          <p><strong>N2,000</strong></p>
-          <p>Creamy tigernut drink blended with dates and a hint of coconut. Rich, nutty, naturally sweet.</p>
-        </div>
-        <div class="dish">
-          <img src="images/palm-wine.jpg" alt="A cup of fresh palm wine" width="200" height="150" loading="lazy">
-          <h3>Fresh plam wine</h3>
-          <p><strong>N2,500</strong></p>
-          <p>Tapped the morning it arrives at the kitchen. Available until it runs out, usually by 9pm.</p>
+        <div class="dishes menu-list">
+          <div class="dish">
+            <img src="images/chapman.jpg" alt="A glass of chapman with a slice of cucumber" width="160">
+            <h4>Chapman</h4>
+            <p class="price"><strong>₦3,500</strong></p>
+            <p>Our twist on the Lagos classic: bitters, citrus, grenadine, sparkling lemonade and a slice of cucumber.</p>
+          </div>
+          <div class="dish">
+            <img src="images/zobo.jpg" alt="A glass of deep red zobo with ice, pineapple and dried hibiscus" width="160">
+            <h4>Zobo</h4>
+            <p class="price"><strong>₦2,000</strong></p>
+            <p>Hibiscus steeped with pineapple, ginger and clove. Served chilled, lightly sweetened.</p>
+          </div>
+          <div class="dish">
+            <img src="images/kunu.jpg" alt="A tall glass of creamy kunu aya with tigernuts and dates" width="160">
+            <h4>Kunu Aya</h4>
+            <p class="price"><strong>₦2,000</strong></p>
+            <p>Creamy tigernut drink blended with dates and a hint of coconut. Rich, nutty, naturally sweet.</p>
+          </div>
+          <div class="dish">
+            <img src="images/palm-wine.jpg" alt="A cup of fresh palm wine" width="160">
+            <h4>Fresh Palm Wine</h4>
+            <p class="price"><strong>₦2,500</strong></p>
+            <p>Tapped the morning it arrives at the kitchen. Available until it runs out, usually by 9pm.</p>
+          </div>
         </div>
       </section>
     </main>
 
     <footer>
-      <p><strong>Mama's Kitchen</strong></p>
-      <p>Fresh traditional West African meals, cooked with love every day since 2004.</p>
+      <div class="footer-cols">
+        <div>
+          <p class="price"><strong>₦Mama's Kitchen</strong></p>
+          <p>Fresh traditional West African meals, cooked with love every day since 2004.</p>
+        </div>
 
-      <h2>Visit</h2>
-      <ul>
-        <li>42 Allen Avenue</li>
-        <li>Ikeja, Lagos</li>
-        <li><a href="tel:+2348012345678">+234 801 234 5678</a></li>
-      </ul>
+        <div>
+          <h2>Visit</h2>
+          <ul>
+            <li>42 Allen Avenue</li>
+            <li>Ikeja, Lagos</li>
+            <li><a href="tel:+2348012345678">+234 801 234 5678</a></li>
+          </ul>
+        </div>
 
-      <h2>Explore</h2>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="menu.html">Menu</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="reservations.html">Reservations</a></li>
-      </ul>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="reservations.html">Reservations</a></li>
+          </ul>
+        </div>
 
-      <h2>Follow</h2>
-      <ul>
-        <li><a href="https://instagram.com">Instagram</a></li>
-        <li><a href="https://tiktok.com">TikTok</a></li>
-        <li><a href="https://x.com">Twitter</a></li>
-      </ul>
+        <div>
+          <h2>Follow</h2>
+          <ul>
+            <li><a href="https://instagram.com">Instagram</a></li>
+            <li><a href="https://tiktok.com">TikTok</a></li>
+            <li><a href="https://x.com">Twitter</a></li>
+          </ul>
+        </div>
+      </div>
 
-      <p>© 2026 Mama's Kitchen. Made with love in Lagos.</p>
+      <p class="copyright">© 2026 Mama's Kitchen. Made with love in Lagos.</p>
     </footer>
   </body>
 </html>

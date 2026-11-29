@@ -1,137 +1,646 @@
-body {
-    background-color: #fff8f0;
-    color:  #1a1a1a;
-    font-family: "inter", Arial, Helvetica, sans-serif;
-    font-size:1rem;
-    box-sizing: border-box;
-}
+/* ============================================================
+   Mama's Kitchen: Week 4 stylesheet
+   Week 3: selectors, colours, fonts, text, the box model,
+           display, box-sizing and units.
+   Week 4: pseudo-classes and pseudo-elements, background
+           images, positioning, Flexbox and media queries.
+   Mobile first: the normal rules are for phones. The
+   @media block at the bottom adds the changes for wider screens.
 
-h1,
-h2,
-h3,
-h4 {
-    font-family: "inter", Arial,sans-serif;
-}
+   Mama's colours
+     Red (brand)    #c0392b
+     Dark red       #8b2a1f
+     Cream          #fff8f0
+     White          #ffffff
+     Ink (text)     #1a1a1a
+     Grey (muted)   #6b7280
+     Border         #ece3d4
+     Gold           #d4a574
+   ============================================================ */
 
-p {
-    color: #6b7280;
-}
+/* 1. The whole page (Saturday: colours, fonts, text) */
 
-.eyebrow{
-    color: #c0392b;
-    font-size: 0.85rem;
-    font-weight: 600 ;
-    text-transform:uppercase ;
-    letter-spacing:2px ;
-}
-
-.btn{
-    display: inline-block;
-    padding: 12px 24px;
-    border: none;
-    border-radius: 10px;
-    background-color:#c0392b ;
-    color:#fff8f0 ;
-    font-family: "inter", Arial, sans-serif;
+:root {
+    --red: #c0392b;
+    --red-dark: #8b2a1f;
+    --cream: #fff8f0;
+    --white: #ffffff;
+    --ink: #1a1a1a;
+    --grey: #6b7280;
+    --light-grey: #d1d5db;
+    --border: #ece3d4;
+    --gold: #d4a574;
+    --overlay: rgba(26, 26, 26, 0.65);
+    --radius: 18px;
+    --speed: 0.25s;
+  }
+  
+  * {
+    box-sizing: border-box; /* Sunday: padding stays inside the width */
+  }
+  
+  body {
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: "Inter", Arial, sans-serif;
     font-size: 1rem;
+    line-height: 1.6;
+  }
+  
+  img {
+    max-width: 100%; /* never wider than its box */
+    height: auto; /* Week 4: keep the shape when it shrinks */
+  }
+  
+  /* 2. Headings and text */
+  
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Playfair Display", Georgia, serif;
+    line-height: 1.2;
+  }
+  
+  h2 {
+    font-size: 1.75rem; /* phones first; bigger in the @media block */
+  }
+  
+  h3 {
+    font-size: 1.5rem;
+  }
+  
+  h4 {
+    font-size: 1.2rem;
+    margin: 0.75rem 0 0.25rem;
+  }
+  
+  p {
+    color: var(--grey);
+  }
+  
+  a {
+    color: var(--red);
     font-weight: 600;
-    margin: 0.5rem 0.5rem 0 0;
-    text-decoration: none;
-}
-
-nav ul{
+  }
+  
+  a:hover {
+    color: var(--red-dark); /* Week 4: pseudo-class */
+  }
+  
+  /* 3. The small labels above headings */
+  
+  .eyebrow {
+    margin-bottom: 0;
+    color: var(--red);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  
+  /* 4. Header and navigation (Week 4: sticky + Flexbox) */
+  
+  header {
+    position: sticky; /* Saturday: stays at the top as you scroll */
+    top: 0;
+    z-index: 10; /* sits above the page when they overlap */
+    display: flex; /* Saturday: logo, name and nav in a row */
+    flex-wrap: wrap; /* phones: the nav drops to its own line */
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+  }
+  
+  header img {
+    width: 48px;
+    height: 48px;
+  }
+  
+  header h1 {
+    margin: 0;
+    color: var(--red);
+    font-size: 1.5rem;
+  }
+  
+  nav {
+    width: 100%; /* phones: a full line of its own */
+  }
+  
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem 1.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color var(--speed);
+  }
+  
+  nav a:hover {
+    color: var(--red);
+  }
+  
+  /* 5. The main column */
+  
+  main {
+    max-width: 900px;
+    margin: 0 auto; /* Sunday: centres the column */
+    padding: 2rem 1rem;
+  }
+  
+  section {
+    margin-bottom: 3rem;
+  }
+  
+  /* 6. Buttons */
+  
+  .btn,
+  button {
+    display: inline-block;
+    margin: 0.5rem 0.5rem 0 0;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--red);
+    color: var(--white);
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--speed), color var(--speed),
+      transform var(--speed);
+  }
+  
+  .btn:hover,
+  button:hover {
+    background-color: var(--red-dark); /* Saturday: pseudo-class */
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+  
+  .btn-outline {
+    /* a second class on the same button */
+    border: 2px solid var(--white);
+    background-color: transparent;
+  }
+  
+  .btn-outline:hover {
+    background-color: var(--white);
+    color: var(--ink);
+  }
+  
+  /* 7. The hero (Saturday: background image + overlay) */
+  
+  .hero {
+    padding: 5rem 1.5rem;
+    background-image: linear-gradient(var(--overlay), var(--overlay)),
+      url("images/hero-home.jpg");
+    background-size: cover; /* fill the box, crop the rest */
+    background-position: center;
+    color: var(--white);
+    text-align: center;
+    animation: fade-up 0.8s ease-out;
+  }
+  
+  .hero h2 {
+    color: var(--white);
+  }
+
+@keyframes fade-up{
+    from{
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-main{
+  
+  .hero p {
+    color: #f3f4f6;
+  }
+  
+  .hero .eyebrow {
+    color: var(--gold);
+  }
+  
+  /* Same hero, different photo (homework and bonus) */
+  .hero-about {
+    background-image: linear-gradient(var(--overlay), var(--overlay)),
+      url("images/hero-about.jpg");
+  }
+  
+  .hero-menu {
+    background-image: linear-gradient(var(--overlay), var(--overlay)),
+      url("images/hero-menu.jpg");
+  }
+  
+  .hero-reserve {
+    background-image: linear-gradient(var(--overlay), var(--overlay)),
+      url("images/hero-reserve.jpg");
+  }
+  
+  /* 8. The story: photo beside the text (Sunday) */
+  
+  .story {
+    display: flex;
+    flex-direction: column; /* phones: one on top of the other */
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  .story img {
+    border-radius: var(--radius);
+  }
+  
+  .story figure {
+    margin: 0;
+  }
+  
+  /* 9. Dish cards (Week 3: the box model. Week 4: Flexbox + a positioned tag) */
+  
+  .dishes {
+    display: flex; /* Saturday: cards side by side */
+    flex-wrap: wrap; /* not enough room? next line */
+    gap: 1.5rem;
+  }
+  
+  .dish {
+    position: relative; /* Saturday: the tag is placed inside this box */
+    flex: 1 1 240px; /* grow, shrink, start at 240px */
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--white);
+    transition: transform var(--speed), box-shadow var(--speed),
+      border-color var(--speed);
+  }
+  
+  .dish:hover {
+    border-color: var(--red);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(26, 26, 26, 0.08);
+  }
+  
+  .dish img {
+    border-radius: 10px;
+  }
+  
+  .menu-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem 3rem;
+  }
+  
+  .menu-list .dish {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    column-gap: 1rem;
+    padding: 0 0 1rem;
+    border: none;
+    border-radius: 0;
+    border-bottom: 1px dashed var(--border);
+    background-color: transparent;
+  }
+  
+  .menu-list .dish img {
+    grid-row: 1 / 3;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+  }
+  
+  .menu-list .dish h4 {
+    margin: 0;
+  }
+  
+  .menu-list .dish p {
+    grid-column: 2 / 4;
+    margin: 0.25rem 0 0;
+  }
+  
+  .menu-list .dish .price {
+    grid-column: 3;
+    grid-row: 1;
+    margin: 0;
+  }
+  
+  .dish strong {
+    color: var(--red);
+    font-size: 1.1rem;
+  }
+  
+  .tag {
+    position: absolute; /* Saturday: pinned to the card's corner */
+    top: 2rem;
+    left: 2rem;
+    margin: 0;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background-color: var(--red);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  /* 10. The numbers band (Sunday) */
+  
+  .numbers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+    border-radius: var(--radius);
+    background-color: var(--ink);
+    list-style: none;
+    text-align: center;
+  }
+  
+  .numbers li {
+    flex: 1 1 120px;
+    color: var(--light-grey);
+  }
+  
+  .numbers strong {
+    display: block;
+    color: var(--gold);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.5rem;
+  }
+  
+  /* 11. The guest quote */
+  
+  blockquote {
+    margin: 1.5rem 0;
+    padding: 1rem 1.5rem;
+    border-left: 4px solid var(--red);
+    background-color: var(--white);
+    font-style: italic;
+  }
+  
+  blockquote::before {
+    content: "\201C"; /* Saturday: pseudo-element, a big quote mark */
+    display: block;
+    height: 2rem;
+    color: var(--red);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 4rem;
+    font-style: normal;
+    line-height: 1;
+  }
+  
+  blockquote p {
+    color: var(--ink);
+    font-size: 1.15rem;
+  }
+  
+  /* 12. The booking page: form and hours side by side (Sunday) */
+  
+  .booking {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  
+  .booking form {
+    flex: 2 1 400px;
+  }
+  
+  .booking aside {
+    flex: 1 1 250px;
+  }
+  
+  /* 13. The booking form */
+  
+  form {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--white);
+  }
+  
+  label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+  
+  input,
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 1rem;
+  }
+  
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--red); /* Saturday: pseudo-class, the box you're typing in */
+    border-color: var(--red);
+  }
+  
+  .hint {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+  }
+  
+  fieldset {
+    margin-top: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  
+  /* Radios and the checkbox: a class + an element beats an element alone */
+  .choice input {
+    display: inline-block;
+    width: auto;
+  }
+  
+  .choice label {
+    display: inline-block;
+    margin-right: 1rem;
+  }
+  
+  /* 14. The opening hours panel */
+  
+  aside {
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    background-color: var(--ink);
+    color: var(--white);
+  }
+  
+  aside h3 {
+    margin-top: 0;
+  }
+  
+  aside p,
+  aside li {
+    color: var(--light-grey);
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  caption {
+    padding-bottom: 0.5rem;
+    color: var(--gold);
+    font-weight: 600;
+    text-align: left;
+  }
+  
+  th,
+  td {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #333333;
+    text-align: left;
+  }
+  
+  /* 15. Footer (Sunday: four columns with Flexbox) */
+  
+  footer {
+    margin-top: 3rem;
+    padding: 3rem 1rem 2rem;
+    background-color: var(--ink);
+    color: var(--white);
+    text-align: center;
+  }
+  
+  .footer-cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
     max-width: 900px;
     margin: 0 auto;
-    padding: 2rem 1rem;
-}
-
-img{
-    max-width: 100%;
-}
-
-h2{
-    font-size: 2.5rem;
-}
-
-nav li{
-    display: inline-block;
-    margin: 0 0.75rem;
-}
-
-header{
-    background-color: #ffffff;
-    border-bottom:1px soild #ece3d4 ;
-    padding:1rem ;
-    text-align:center ;
-}
-
-header h1 {
-    color: #c0392b;
-}
-
-nav a{
-    color: #1a1a1a;
+  }
+  
+  .footer-cols div {
+    flex: 1 1 180px;
+  }
+  
+  footer strong {
+    color: var(--red);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.75rem;
+  }
+  
+  footer h2 {
+    margin: 0 0 0.5rem;
+    color: var(--white);
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  
+  footer p,
+  footer li {
+    color: var(--light-grey);
+  }
+  
+  footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  
+  footer li {
+    margin-bottom: 0.5rem;
+  }
+  
+  footer a {
+    color: var(--light-grey);
+    font-weight: 400;
     text-decoration: none;
-}
+    transition: color var(--speed);
+  }
+  
+  footer a:hover {
+    color: var(--gold);
+  }
+  
+  .copyright {
+    max-width: 900px;
+    margin: 2rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid #333333;
+    text-align: center;
+  }
+  
+  /* 16. Wider screens: tablets and laptops (Sunday: mobile first)
+     Everything above is for phones. These rules only switch on
+     when the screen is 768px wide or more. */
+  
+  @media (min-width: 768px) {
+    h2 {
+      font-size: 2.25rem;
+    }
 
-.dish {
-    background-color: #ffffff;
-    padding: 1.5rem;
-    border:1px solid #ece3d4 ;
-    border-radius: 18px;
-    margin-bottom:1.5rem ;
-}
+    @media (prefers-reduced-motion){
+     .hero{
+        animation: none;
+     }
 
-.dish img{
-    border-radius: 10px;
-}
+     .btn,button, .dish{
+        transition: none;
+     }
 
-.dish strong{
-    font-size: 1.1rem;
-    color: #c0392b;
-}
-
-.reservation-form {
-    background-color: #ffffff;
-    padding:25px;
-    border: 1px soild #ddd;
-    border: radius 10px; 
-}
-
-.reservation-form label{
-    display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
-    margin-top: 12px;
-}
-
-.reservation-form input,
-.reservation-form select,
-.reservation-form textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px soild #ccc;
-    border-radius: 6px;
-    font-family: 'inherit';
-    box-sizing: border-box;
-}
-
-.hint {
-    font-size: 12px;
-    color:#888 ;
-    margin-top: 5px;
-}
-
-.choice input {
-    width: auto;
-    display: inline-block;
-}
-
-
-
+    }
+  
+    header {
+      justify-content: flex-start;
+      padding: 1rem 2rem;
+    }
+  
+    nav {
+      width: auto;
+      margin-left: auto; /* pushes the nav to the right */
+    }
+  
+    .hero {
+      padding: 6rem 3rem;
+    }
+  
+    .story {
+      flex-direction: row; /* photo beside the text */
+    }
+  
+    .story img {
+      flex-shrink: 0;
+    }
+  
+    form,
+    aside {
+      padding: 2rem;
+    }
+  
+    footer {
+      text-align: left;
+    }
+  }

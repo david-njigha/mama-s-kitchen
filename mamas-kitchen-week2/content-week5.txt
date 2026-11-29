@@ -1,0 +1,363 @@
+MAMA'S KITCHEN, WEEK 5: POLISH, THEN LIVE
+==========================================
+Week 5 finishes Module 1. On Saturday Mama's site gets a proper
+menu grid, smooth hovers and a little movement. On Sunday it goes
+LIVE on the internet, and you build your own developer portfolio.
+
+Keep working in your OWN Mama's Kitchen folder (the one on GitHub).
+Copy this file into it. If your Week 4 pages or styles.css aren't
+finished, copy that file from this pack: it's the finished Week 4.
+
+The portfolio-starter folder is for Sunday. Don't put it inside
+your Mama's Kitchen folder: it becomes a new project of its own.
+
+
+================================
+1. MAMA'S DESIGN TOKENS (Saturday)
+================================
+Put these at the very top of styles.css, in :root. Then use
+var(--name) everywhere instead of the hex code.
+
+  --red          #c0392b       brand red
+  --red-dark     #8b2a1f       buttons on hover
+  --cream        #fff8f0       page background
+  --white        #ffffff
+  --ink            #1a1a1a       text, dark panels, footer
+  --grey         #6b7280       paragraphs
+  --light-grey   #d1d5db       text on dark backgrounds
+  --border       #ece3d4       thin lines around cards
+  --gold         #d4a574       eyebrows on dark, captions
+  --overlay      rgba(26, 26, 26, 0.65)    the hero's dark layer
+  --radius       18px          rounded corners on cards, the
+                               form and the panels
+  --speed        0.25s         how fast hovers change
+
+  Leave #f3f4f6 (hero paragraph) and #333333 (copyright line)
+  as they are: they're only used once.
+
+
+================================
+2. THE MENU: ROWS IN A GRID (Saturday)
+================================
+Mama's menu should look like a printed menu, not big cards.
+
+  HTML (menu.html only)
+              every price line gets the class "price":
+              <p><strong>₦  becomes  <p class="price"><strong>₦
+              (Find and Replace, Replace All: 18 dishes)
+
+  The menu    the four wrappers (class="dishes menu-list")
+              Layout   a grid
+              Columns  as many as fit, each at least 280px,
+                       sharing the leftover space equally
+                       (two on a laptop, one on a phone)
+              Gap      2rem between rows, 3rem between columns
+
+  Each dish   also a grid, with 3 columns: 90px, 1fr, auto
+              Space between columns   1rem
+              No border and no background, just a dashed
+              line under it (1px dashed, border colour),
+              no rounded corners, padding 1rem at the bottom
+  The photo   90px by 90px, cropped to fill the square
+              (object-fit: cover), in column 1, from row line 1
+              to row line 3 (beside the name AND the text)
+  The name    column 2, no margin
+  The price   column 3, row 1 (top right), no margin
+  The text    from column line 2 to column line 4 (under the
+              name and the price), 0.25rem above it
+
+  Home page   the three signature dishes stay as cards
+
+================================
+3. SMOOTH HOVERS (Saturday)
+================================
+  Speed            use --speed (0.25s) for every transition
+  Buttons          background and colour change smoothly,
+                   and the button lifts 2px up on hover
+  Nav and footer   link colours fade instead of snapping
+  Dish cards       on hover: lift 6px up, and a soft shadow
+                   0 12px 24px rgba(26, 26, 26, 0.08).
+                   The border still turns red.
+                   The lift, shadow and border all change
+                   smoothly.
+
+
+================================
+4. THE HERO: FULL WIDTH, THEN IT FADES IN (Saturday)
+================================
+  Where        on all four pages, the hero section moves OUT of
+               <main>: cut it, and paste it just above <main>.
+               Then it isn't stuck in the 900px column.
+  Corners      square (no border-radius)
+  Padding      phones 5rem top and bottom, 1.5rem sides
+               laptops (in the media query) 9rem top and bottom,
+               3rem sides
+
+  The animation
+  Name         fade-up
+  Starts       invisible, 24px lower than its place
+  Ends         fully visible, in its place
+  Time         0.8s, ease-out
+  Where        .hero (every page's hero has that class)
+  Bonus        people who turn on "reduce motion" on their
+               phone or computer get no animation and no
+               transitions (prefers-reduced-motion)
+
+================================
+5. THE BRANCH (Sunday)
+================================
+  Branch name      add-meta
+  What changes     every page's <head> gets two new lines,
+                   under the <title>:
+                   - a description (what Google and WhatsApp
+                     show under your link)
+                   - an icon for the browser tab: images/logo.png
+
+  The descriptions:
+    index.html          Fresh traditional West African meals in
+                        Ikeja, Lagos. Jollof, egusi, suya and more,
+                        cooked with love every day since 2004.
+    about.html          Twenty years, one recipe book. The story of
+                        Mama Adaeze and the kitchen she built in
+                        Ikeja, Lagos.
+    menu.html           Our full menu: rice dishes, soups and
+                        swallows, grills and drinks. Prices in
+                        Naira, made from scratch daily.
+    reservations.html   Book a table at Mama's Kitchen in Ikeja,
+                        Lagos. Open every day, with weekend tables
+                        going fast.
+
+  Commit message      Add page descriptions and tab icon
+  Pull request title  Add page descriptions and tab icon
+
+
+================================
+6. LIVE ON GITHUB PAGES (Sunday)
+================================
+  Where     your Mama's Kitchen repository on github.com
+  Steps     Settings, then Pages (in the sidebar), then under
+            "Build and deployment": Source = Deploy from a branch,
+            Branch = main, folder = / (root), then Save
+  Wait      about a minute, then refresh the Pages screen
+  Your link https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/
+  Rules     the repository must be PUBLIC
+            the home page must be called index.html
+            file names are case-sensitive online: Jollof.jpg
+            and jollof.jpg are different files there
+
+
+================================
+7. A NOTE FROM MAMA (Saturday)
+================================
+"When my customers send the link to their friends, I want it to
+look proper: my logo on the tab, and a nice sentence under the
+link. And make the menu neat, all the plates the same size."
+
+
+================================
+8. THE FINAL MAMA'S KITCHEN (the assignment)
+================================
+This is the last time we style Mama's Kitchen. Make it match the
+finished site in the screenshots (the showcase), page by page.
+Same rule as always: everything here uses things you know.
+New classes and wrappers are named for you. Do it on a branch
+called "final-design", then merge it with a pull request.
+
+---- A. EVERY PAGE ----
+
+  The header
+    Background       cream (--cream), not white
+    The nav links    in this order: Home, Menu, About, Reservations
+    The page you're on   its link gets class="active": red
+    A new last link  "Book a Table", to reservations.html,
+                     class="nav-cta": a red button, padding 10px
+                     20px, corners 10px, white text, dark red on
+                     hover
+
+  Full-width bands
+    <main>           no more max-width and no padding: delete the
+                     whole main rule
+    Every section inside <main>
+                     put ONE new wrapper inside it, around
+                     everything: <div class="container">
+    .container       max-width 1200px, centred (margin 0 auto),
+                     padding 0 1.5rem (2rem from 768px)
+    section          padding 4rem top and bottom, no margin
+                     (6rem from 768px). Delete the old
+                     margin-bottom: 3rem.
+    .band-white      white background
+    .band-dark       ink background
+
+  Section headings (the eyebrow, the heading and the intro line)
+    Wrapper          <div class="section-header"> around those three
+    Look             centred, max-width 640px, centred on the page,
+                     3rem space below
+    The heading      2.25rem (3rem from 768px), 0.5rem above
+                     and below
+
+  The red band ("Hungry yet?")
+    Class            cta on the section
+    Background       red; everything centred
+    Heading          white, no space above
+    Paragraph        white, max-width 520px, centred, 1.5rem below
+    Button           the white outline button (btn btn-outline)
+
+  The hero (all pages)
+    Heading          2.5rem (4.5rem from 768px), max-width 820px,
+                     centred, 0.5rem above, 1.5rem below
+    Paragraph        max-width 560px, centred, 1.1rem
+    Eyebrow          letter-spacing 3px (still gold)
+    Height           home: padding 6rem (10rem from 768px)
+                     other pages: 6rem 3rem from 768px
+                     (.hero-about, .hero-menu, .hero-reserve)
+
+  Buttons            padding 14px 28px
+
+  The footer
+    No space above it (delete its margin-top), padding 4rem 1.5rem
+    2rem
+    Columns          a GRID: one column on phones, from 768px
+                     2fr 1fr 1fr 1fr, gap 4rem, max-width 1200px
+                     (delete the old .footer-cols div rule)
+    The name         the logo beside it: in the first column,
+                     <p class="footer-logo"> holds the logo image
+                     (images/logo.png, 36 by 36, alt="") and the
+                     name. Flexbox, centred, 10px gap (on the left
+                     from 768px). The name: 1.5rem.
+    Copyright line   max-width 1200px
+
+---- B. HOME PAGE ----
+
+  Hero buttons       wrap both buttons in <div class="hero-buttons">:
+                     Flexbox, wrap, centred, 1rem gap, 2rem above.
+                     The buttons inside: no margin.
+  Our story
+    The story is a section with a container. The class "story"
+    moves from the section to the container:
+    <section><div class="container story">
+    Photo and text   half and half from 768px (both flex: 1),
+                     4rem gap. The photo: full width of its half,
+                     rounded, soft shadow 0 10px 30px
+                     rgba(26, 26, 26, 0.08)
+    Mama's name      <p class="signature">— Mama Adaeze, Head Chef
+                     &amp; Founder</p>: Playfair, italic, red, 1.1rem
+    Read our full story
+                     not a button any more: class="story-link",
+                     text "Read our full story →". Red, no underline,
+                     a 2px red line under it on hover (fades in)
+  Signature dishes   section class="band-white", section header
+    Each card        no padding, no border, rounded, white, soft
+                     shadow 0 2px 8px rgba(26, 26, 26, 0.06), and
+                     overflow: hidden (the photo's corners follow
+                     the card). Cards start at 260px, gap 2rem.
+    The photo        fills the top: full width, 240px tall,
+                     cropped (object-fit: cover), display: block
+    Under the photo  a wrapper <div class="dish-info"> around the
+                     name, price, text and tag: padding 1.5rem 2rem
+                     2rem
+    Name and price   wrapper <div class="dish-head"> around the h3
+                     and the price: Flexbox, name left, price right,
+                     centred up and down, 1rem gap. h3 1.3rem, no
+                     margin. The price line: class "price", no margin
+    The price        Playfair, red, 1.2rem (menu prices too)
+    The tag          not pinned to the corner any more: a small pill
+                     under the text. Cream background, red text,
+                     padding 4px 10px, rounded 20px
+    Hover            lift 6px and a bigger shadow
+                     0 20px 60px rgba(26, 26, 26, 0.15).
+                     The menu rows do NOT lift.
+  In numbers         section class="band-dark". Delete the heading
+                     "Mama's Kitchen in numbers". No background or
+                     rounded corners on the list itself.
+                     Numbers: 3rem gold Playfair.
+                     Words under them: uppercase, 0.85rem,
+                     letter-spacing 1px, light grey
+  The guest quote    section class="testimonial", everything centred.
+                     Delete the heading "What our guests say".
+                     The quote: no box, no border, no background,
+                     max-width 780px, centred, 2rem below.
+                     The words: Playfair, italic, ink, 1.5rem (2rem
+                     from 768px), line-height 1.4.
+                     The name and "since" line become two lines:
+                     <p class="quote-author">Chidinma O.</p> bold,
+                     ink, no margin
+                     <p class="quote-role">Regular since 2019</p>
+                     0.9rem, no margin
+  Hungry yet?        class="cta" (see A)
+
+---- C. MENU PAGE ----
+
+  Hero               eyebrow "The full menu", heading
+                     "Something for everyone."
+  Each section       a section header (see A) around the eyebrow,
+                     the h3 and the intro line
+  The menu           from 768px: never more than 2 columns
+                     (repeat(2, 1fr))
+  A red band at the end (class="cta"):
+    Heading   See something you like?
+    Text      Reserve a table for the night and come taste it the
+              way it's meant to be eaten: hot, fresh, straight
+              from the kitchen.
+    Button    Reserve a table
+
+---- D. ABOUT PAGE ----
+
+  The story          becomes centred text, no photo beside it:
+                     section class="prose", the container inside it
+                     max-width 720px. Paragraphs ink, 1.1rem.
+                     Mama's name: class="signature", still red
+                     (.prose p would turn it black: beat it with
+                     .prose .signature)
+  Mama's photo       moves into its own section class="band-white",
+                     <figure class="photo">: max-width 900px,
+                     centred. The photo: full width, rounded, soft
+                     shadow. Caption: italic, grey, 1rem above
+  Four rules         section header around the eyebrow, heading
+                     and intro. The list: class="rules", no
+                     bullets, a grid with 1rem gap, max-width 720px,
+                     centred. Each rule: a white box, border,
+                     corners 10px, padding 1rem 2rem, Flexbox,
+                     1rem gap, centred up and down.
+                     The red dot: ::before, empty content, 10px by
+                     10px, round, red, never shrinks
+  The kitchen photo  its own section class="band-white", same as
+                     Mama's photo
+  Hungry yet?        class="cta"
+
+---- E. RESERVATIONS PAGE ----
+
+  Hero               eyebrow "Book your table", heading
+                     "Save your seat at the table."
+  The booking area   put it in a section with a container.
+                     From 768px it's a GRID: 1.3fr 1fr, gap 3rem
+  The form           no border; soft shadow 0 10px 30px
+                     rgba(26, 26, 26, 0.08); padding 2rem 1.5rem
+                     (3rem from 768px)
+    Above the heading  <p class="eyebrow">Reservation</p>
+    The heading      2rem (2.5rem from 768px), 0.5rem above,
+                     1.5rem below
+    Fields in pairs  wrap each pair in <div class="form-row">:
+                     first name + last name, email + phone,
+                     date + time. A grid: one column on phones,
+                     1fr 1fr from 768px, 1rem between columns
+    Labels and the fieldset legend
+                     uppercase, 0.85rem, letter-spacing 0.5px
+                     (the Inside / Outside / SMS labels stay normal:
+                     1rem, not bold, not uppercase)
+    Boxes            cream background, padding 12px 14px
+    The button       full width, padding 16px, 1.5rem above
+  The hours panel    padding 3rem from 768px
+    The table        days normal weight; times light grey and on
+                     the right; 0.6rem padding top and bottom
+    Contact list     class="contact": no bullets, no padding, 2rem
+                     above. Each line: a thin line above it
+                     (#333333), 0.75rem padding.
+                     The labels (delete the colons): on their own
+                     line, gold, 0.8rem, uppercase,
+                     letter-spacing 1px
+
+---- F. CHECK IT ----
+  Put your site next to the showcase screenshots, page by page,
+  on a laptop AND a phone. Commit, push, open the pull request,
+  merge, and your live link updates by itself.
+
